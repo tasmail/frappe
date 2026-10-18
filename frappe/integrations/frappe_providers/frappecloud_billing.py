@@ -8,7 +8,7 @@ from frappe.utils import validate_phone_number_with_country_code
 
 def get_base_url():
 	url = "https://frappecloud.com"
-	if frappe.conf.developer_mode and frappe.conf.get("fc_base_url"):
+	if frappe.conf.get("fc_base_url"):
 		url = frappe.conf.get("fc_base_url")
 	return url
 
