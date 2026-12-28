@@ -56,7 +56,7 @@ $(document).ready(function () {
 		}
 		if (isFCUser) {
 			$.extend(card_args, {
-				primary_action_label: "Upgrade",
+				primary_action_label: __("Upgrade"),
 				primary_action_suffix_icon: "square-arrow-out-up-right",
 				styles: {
 					"frappe-card-button-bg-color": "var(--surface-gray-2)",

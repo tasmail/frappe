@@ -44805,3 +44805,55 @@ msgstr "{} in PATH nicht gefunden! Dies ist erforderlich, um ein Backup zu erste
 msgid "← Back to upload files"
 msgstr "← Zurück zum Hochladen von Dateien"
 
+#: frappe/public/js/billing.bundle.js:134
+#, python-brace-format
+msgid "Please upgrade for uninterrupted services. Take help from our {0} to get started."
+msgstr "Bitte führen Sie ein Upgrade durch, damit der Dienst ohne Unterbrechung weiterläuft. Lassen Sie sich von unseren {0} beim Einstieg helfen."
+
+#: frappe/public/js/billing.bundle.js:27
+#, python-brace-format
+msgid "Please upgrade for uninterrupted services. {0} to get started."
+msgstr "Bitte führen Sie ein Upgrade durch, damit der Dienst ohne Unterbrechung weiterläuft. {0}, um loszulegen."
+
+#: frappe/public/js/billing.bundle.js:24
+msgid "Talk to us"
+msgstr "Kontaktieren Sie uns"
+
+#: frappe/public/js/billing.bundle.js:180
+msgid "Trial ends in 1 day"
+msgstr "Testphase endet in 1 Tag"
+
+#: frappe/public/js/billing.bundle.js:181
+#, python-brace-format
+msgid "Trial ends in {0} days"
+msgstr "Testphase endet in {0} Tagen"
+
+#: frappe/public/js/billing.bundle.js:179
+msgid "Trial ends today"
+msgstr "Testphase endet heute"
+
+#: frappe/public/js/billing.bundle.js:59
+#: frappe/public/js/billing.bundle.js:143
+msgid "Upgrade"
+msgstr "Upgraden"
+
+#: frappe/public/js/billing.bundle.js:102
+msgid "Upgrade to continue."
+msgstr "Führen Sie ein Upgrade durch, um fortzufahren."
+
+#: frappe/public/js/billing.bundle.js:186
+msgid "Your trial ends in 1 day"
+msgstr "Ihre Testphase endet in 1 Tag"
+
+#: frappe/public/js/billing.bundle.js:187
+#, python-brace-format
+msgid "Your trial ends in {0} days"
+msgstr "Ihre Testphase endet in {0} Tagen"
+
+#: frappe/public/js/billing.bundle.js:185
+msgid "Your trial ends today"
+msgstr "Ihre Testphase endet heute"
+
+#: frappe/public/js/billing.bundle.js:129
+msgid "partners"
+msgstr "Partnern"

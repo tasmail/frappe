@@ -44806,3 +44806,55 @@ msgstr "{} не знайдено у PATH! Це потрібно для ство�
 msgid "← Back to upload files"
 msgstr "← Назад до вивантаження файлів"
 
+#: frappe/public/js/billing.bundle.js:134
+#, python-brace-format
+msgid "Please upgrade for uninterrupted services. Take help from our {0} to get started."
+msgstr "Оформіть тариф, щоб сервіс працював без перерв. Зверніться до наших {0}, щоб почати."
+
+#: frappe/public/js/billing.bundle.js:27
+#, python-brace-format
+msgid "Please upgrade for uninterrupted services. {0} to get started."
+msgstr "Оформіть тариф, щоб сервіс працював без перерв. {0}, щоб почати."
+
+#: frappe/public/js/billing.bundle.js:24
+msgid "Talk to us"
+msgstr "Зв’яжіться з нами"
+
+#: frappe/public/js/billing.bundle.js:180
+msgid "Trial ends in 1 day"
+msgstr "Пробний період закінчується через 1 день"
+
+#: frappe/public/js/billing.bundle.js:181
+#, python-brace-format
+msgid "Trial ends in {0} days"
+msgstr "Днів до кінця пробного періоду: {0}"
+
+#: frappe/public/js/billing.bundle.js:179
+msgid "Trial ends today"
+msgstr "Пробний період закінчується сьогодні"
+
+#: frappe/public/js/billing.bundle.js:59
+#: frappe/public/js/billing.bundle.js:143
+msgid "Upgrade"
+msgstr "Оформити тариф"
+
+#: frappe/public/js/billing.bundle.js:102
+msgid "Upgrade to continue."
+msgstr "Оформіть тариф, щоб продовжити роботу."
+
+#: frappe/public/js/billing.bundle.js:186
+msgid "Your trial ends in 1 day"
+msgstr "Ваш пробний період закінчується через 1 день"
+
+#: frappe/public/js/billing.bundle.js:187
+#, python-brace-format
+msgid "Your trial ends in {0} days"
+msgstr "Днів до кінця вашого пробного періоду: {0}"
+
+#: frappe/public/js/billing.bundle.js:185
+msgid "Your trial ends today"
+msgstr "Ваш пробний період закінчується сьогодні"
+
+#: frappe/public/js/billing.bundle.js:129
+msgid "partners"
+msgstr "партнерів"
