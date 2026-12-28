@@ -485,6 +485,9 @@ def create_or_update_user(args):  # nosemgrep
 				.set(User.full_name, args.get("full_name"))
 				.where(User.name == user.name)
 			).run()
+		# a user created before the wizard (a prefilled site) has the language of that moment
+		if language := get_language_code(args.get("language")):
+			frappe.db.set_value("User", user.name, "language", language)
 	else:
 		_mute_emails, frappe.flags.mute_emails = frappe.flags.mute_emails, True
 

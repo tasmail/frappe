@@ -539,7 +539,6 @@ frappe.setup.slides_settings = [
 				label: __("Language"),
 				fieldtype: "Autocomplete",
 				placeholder: __("Select Language"),
-				default: "English",
 				reqd: 1,
 			},
 			{
@@ -582,12 +581,16 @@ frappe.setup.slides_settings = [
 				frappe.setup.utils.setup_language_field(slide);
 			};
 
+			// bound before the fields are set, so that the time zone follows the country also when the
+			// slides are built again after a language change
+			frappe.setup.utils.bind_region_events(slide);
 			if (frappe.setup.data.regional_data) {
 				setup_fields(slide);
 			} else {
 				frappe.setup.utils.load_regional_data(slide, setup_fields);
 			}
 			let current_selection = frappe.wizard.values.language;
+			let preselected = false;
 			if (!slide.get_value("language")) {
 				let session_language =
 					current_selection ||
@@ -604,12 +607,17 @@ frappe.setup.slides_settings = [
 				}
 				if (!frappe.setup._from_load_messages) {
 					language_field.$input.trigger("change");
+					preselected = true;
 				}
 				delete frappe.setup._from_load_messages;
 				moment.locale("en");
 			}
-			frappe.setup.utils.bind_region_events(slide);
 			frappe.setup.utils.bind_language_events(slide);
+			if (preselected) {
+				// load the texts of the preselected language, as a choice by hand does
+				slide.get_field("language").value = "";
+				slide.get_input("language").trigger("change");
+			}
 		},
 	},
 	{
@@ -688,8 +696,12 @@ frappe.setup.utils = {
 					frappe.wizard.values.currency = r.message.currency;
 					frappe.wizard.values.country = r.message.country;
 					frappe.wizard.values.timezone = r.message.time_zone;
+					// the prefilled value is a code: one that is not an enabled language (Press writes
+					// "en") counts as empty, so the browser language decides
 					frappe.wizard.values.language =
-						frappe.wizard.values.language || r.message.language;
+						frappe.wizard.values.language ||
+						frappe.setup.data.lang.codes_to_names[r.message.language] ||
+						"";
 
 					frappe.db.get_value(
 						"User",
@@ -812,7 +824,8 @@ frappe.setup.utils = {
 	},
 
 	get_language_name_from_code: function (language_code) {
-		return frappe.setup.data.lang.codes_to_names[language_code] || "English";
+		const codes_to_names = frappe.setup.data.lang.codes_to_names;
+		return codes_to_names[language_code] || codes_to_names["uk"] || "English";
 	},
 
 	// code of the first browser language this site has translations for
@@ -830,7 +843,8 @@ frappe.setup.utils = {
 		*/
 		slide.get_input("country").on("change", function () {
 			let data = frappe.setup.data.regional_data;
-			let country = slide.get_input("country").val();
+			// the value, not the input text: the text is the translated name of the country
+			let country = slide.get_field("country").get_value() || "";
 			country = country.replace(/\s*\([^)]*\)/, "");
 			if (!(country in data.country_info)) return;
 
