@@ -17,6 +17,7 @@ from frappe.utils.html_utils import get_icon_html
 from frappe.utils.jinja import guess_is_path
 from frappe.utils.oauth import get_oauth2_authorize_url, get_oauth_keys, redirect_post_login
 from frappe.utils.password import get_decrypted_password
+from frappe.utils.translations import set_lang
 from frappe.website.utils import get_home_page
 
 no_cache = True
@@ -161,7 +162,7 @@ def site_redirect(redirect_to: str | None) -> str | None:
 
 
 def _send_login_link(email: str, lang: str, redirect_to: str | None = None):
-	frappe.local.lang = lang
+	set_lang(lang)
 
 	try:
 		expiry = frappe.get_system_settings("login_with_email_link_expiry") or 10

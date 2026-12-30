@@ -395,6 +395,9 @@ class TestAuth(IntegrationTestCase):
 
 	def test_login_link_job_uses_the_request_language(self):
 		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		# the job of a guest: the first `_()` must not fall back to the language of the site
+		frappe.local.job = frappe._dict(user="Guest")
+		self.addCleanup(delattr, frappe.local, "job")
 		sent_in = []
 		with patch("frappe.sendmail", side_effect=lambda **kwargs: sent_in.append(frappe.local.lang)):
 			_send_login_link(self.test_user_email, "de")

@@ -74,4 +74,13 @@ def set_user_lang(user: str, user_language: str | None = None) -> None:
 	"""Guess and set user language for the session. `frappe.local.lang`"""
 	from frappe.translate import get_user_lang
 
-	frappe.local.lang = get_user_lang(user) or user_language
+	set_lang(get_user_lang(user) or user_language)
+
+
+def set_lang(lang: str) -> None:
+	"""Set `frappe.local.lang`. In a background job the first `_()` then no longer replaces it with the
+	language of the job's user."""
+	frappe.local.lang = lang
+	job = getattr(frappe.local, "job", None)
+	if job is not None:
+		job.lang_resolved = True

@@ -464,8 +464,10 @@ def convert_json_to_csv(prepared_report_name):
 	frappe.get_doc(
 		{
 			"doctype": "Notification Log",
-			"subject": "Your CSV file is ready for download",
-			"email_content": f'Click <a href="{_file.file_url}" target="_blank">here</a> to download the file.',
+			"subject": _("Your CSV file is ready for download"),
+			"email_content": _("Click {0} to download the file.").format(
+				f'<a href="{_file.file_url}" target="_blank">{_("here")}</a>'
+			),
 			"for_user": frappe.session.user,
 			"type": "Alert",
 			"document_type": "File",

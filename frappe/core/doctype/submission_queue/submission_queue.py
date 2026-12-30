@@ -120,8 +120,8 @@ class SubmissionQueue(Document):
 			message = _("Action {0} completed successfully on {1} {2}. View it {3}")
 
 		message_replacements = (
-			frappe.bold(action),
-			frappe.bold(str(self.ref_doctype)),
+			frappe.bold(_(action)),
+			frappe.bold(_(self.ref_doctype)),
 			frappe.bold(str(self.ref_docname)),
 		)
 
@@ -132,7 +132,7 @@ class SubmissionQueue(Document):
 				{
 					"message": message.format(
 						*message_replacements,
-						f"<a href='/desk/{quote(doctype.lower().replace(' ', '-'))}/{quote(docname)}'><b>here</b></a>",
+						f"<a href='/desk/{quote(doctype.lower().replace(' ', '-'))}/{quote(docname)}'><b>{_('here')}</b></a>",
 					),
 					"alert": True,
 					"indicator": "red" if submission_status == "Failed" else "green",
@@ -144,7 +144,7 @@ class SubmissionQueue(Document):
 				"type": "Alert",
 				"document_type": doctype,
 				"document_name": docname,
-				"subject": message.format(*message_replacements, "here"),
+				"subject": message.format(*message_replacements, _("here")),
 			}
 
 			notify_to = frappe.db.get_value("User", self.enqueued_by, fieldname="email")
