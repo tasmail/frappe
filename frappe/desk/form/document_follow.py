@@ -247,9 +247,9 @@ def get_comments(doctype, doc_name, frequency, user):
 	)
 	for comment in comments:
 		if comment.comment_type == "Like":
-			by = f""" By : <b>{get_user_display_id(comment.modified_by)}<b>"""
+			by = f""" {_("By")} : <b>{get_user_display_id(comment.modified_by)}<b>"""
 		elif comment.comment_type == "Comment":
-			by = f"""Commented by : <b>{get_user_display_id(comment.modified_by)}<b>"""
+			by = f"""{_("Commented by")} : <b>{get_user_display_id(comment.modified_by)}<b>"""
 		else:
 			by = ""
 

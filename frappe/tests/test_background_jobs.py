@@ -125,6 +125,18 @@ class TestBackgroundJobs(IntegrationTestCase):
 
 		self.assertEqual(frappe.local.lang, "de")
 
+	def test_job_translation_keeps_the_language_set_for_a_recipient(self):
+		frappe.local.job = frappe._dict(user="Administrator")
+		self.addCleanup(delattr, frappe.local, "job")
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+
+		languages = {"Administrator": "uk", "Guest": "de"}
+		with patch("frappe.translate.get_user_lang", side_effect=languages.get):
+			frappe.set_user_lang("Guest")
+			frappe._("Home")
+
+		self.assertEqual(frappe.local.lang, "de")
+
 	def test_job_hooks(self):
 		self.addCleanup(lambda: _test_JOB_HOOK.clear())
 		with (
