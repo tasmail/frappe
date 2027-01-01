@@ -138,6 +138,7 @@ def format_value(value, df=None, doc=None, currency=None, translated=False, form
 			value
 			and df.options
 			and df.get("fieldtype") == "Link"
+			and frappe.db.exists("DocType", df.options, cache=True)
 			and frappe.get_meta(df.options).translated_doctype
 		)
 		if not doc or not doc.get("__link_titles") or not df.options:

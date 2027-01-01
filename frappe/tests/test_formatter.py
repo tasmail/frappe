@@ -24,3 +24,5 @@ class TestFormatter(IntegrationTestCase):
 			self.assertEqual(format("Male", {"fieldtype": "Link", "options": "Gender"}), "Männlich")
 			# the name of a record of any other DocType is never translated
 			self.assertEqual(format("Male", {"fieldtype": "Link", "options": "User"}), "Male")
+			# nor of a DocType that is not on the site
+			self.assertEqual(format("Male", {"fieldtype": "Link", "options": "Missing DocType"}), "Male")
