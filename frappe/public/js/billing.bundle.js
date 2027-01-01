@@ -11,12 +11,15 @@ $(document).ready(function () {
 		const today = new Date();
 		const diffTime = trial_end_date - today;
 		const trial_end_days = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-		const trial_end_string =
-			trial_end_days > 1 ? `${trial_end_days} days` : `${trial_end_days} day`;
 
 		// the card template renders the message as-is, so the link can sit inside the sentence
-		const partners_link = `<a class="frappe-card-link" href="${getFrappePartnersUrl()}" target="_blank" rel="noopener noreferrer">partners</a>`;
-		let upgrade_message = `Please upgrade for uninterrupted services. Take help from our ${partners_link} to get started.`;
+		const partners_link = `<a class="frappe-card-link" href="${getFrappePartnersUrl()}" target="_blank" rel="noopener noreferrer">${__(
+			"partners"
+		)}</a>`;
+		let upgrade_message = __(
+			"Please upgrade for uninterrupted services. Take help from our {0} to get started.",
+			[partners_link]
+		);
 		const consulting_cta = site_info.consulting_cta;
 		if (consulting_cta) {
 			// a real href keeps the link focusable and activatable with Enter
@@ -32,7 +35,7 @@ $(document).ready(function () {
 			? upgrade_message
 			: "Please contact your system administrator to upgrade your plan.";
 		let card_args = {
-			title: `Your trial ends in ${trial_end_string}`,
+			title: getCloudTrialTitle(trial_end_days),
 			message: banner_message,
 			outline: true,
 			close_button: true,

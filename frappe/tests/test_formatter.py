@@ -1,6 +1,7 @@
 import frappe
 from frappe import format
 from frappe.tests import IntegrationTestCase
+from frappe.translate import print_language
 
 
 class TestFormatter(IntegrationTestCase):
@@ -17,3 +18,11 @@ class TestFormatter(IntegrationTestCase):
 		self.assertEqual(format(100000, df, doc, format="#,###.##"), "$ 100,000.00")
 
 		frappe.db.set_default("currency", None)
+
+	def test_link_to_a_translated_doctype(self):
+		with print_language("de"):
+			self.assertEqual(format("Male", {"fieldtype": "Link", "options": "Gender"}), "Männlich")
+			# the name of a record of any other DocType is never translated
+			self.assertEqual(format("Male", {"fieldtype": "Link", "options": "User"}), "Male")
+			# nor of a DocType that is not on the site
+			self.assertEqual(format("Male", {"fieldtype": "Link", "options": "Missing DocType"}), "Male")

@@ -133,8 +133,16 @@ def format_value(value, df=None, doc=None, currency=None, translated=False, form
 		return f"<div class='ql-snow'>{value}</div>"
 
 	elif df.get("fieldtype") in ["Link", "Dynamic Link"]:
+		# the names of a translated DocType (UOM, Country) are translated as in Desk
+		translate = (
+			value
+			and df.options
+			and df.get("fieldtype") == "Link"
+			and frappe.db.exists("DocType", df.options, cache=True)
+			and frappe.get_meta(df.options).translated_doctype
+		)
 		if not doc or not doc.get("__link_titles") or not df.options:
-			return value
+			return frappe._(value) if translate else value
 
 		doctype = df.options
 		if df.get("fieldtype") == "Dynamic Link":
@@ -144,7 +152,8 @@ def format_value(value, df=None, doc=None, currency=None, translated=False, form
 			meta = frappe.get_meta(df.parent)
 			_field = meta.get_field(df.options)
 			doctype = _field.options
-		return doc.__link_titles.get(f"{doctype}::{value}", value)
+		title = doc.__link_titles.get(f"{doctype}::{value}", value)
+		return frappe._(title) if translate else title
 
 	elif df.get("fieldtype") == "Select":
 		if isinstance(value, str):
